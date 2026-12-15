@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge squeeze-only hidden collision frontier exact: collision iff capacity-separated, probability (c-1)/(N-1), suffix never merges (formal)",
+  "claim": "SpongeSqueezeHidden.result proves the exact squeeze-only (hidden) collision frontier of a sponge on the Summit T2.5 ladder. The sponge has rate group alpha, capacity group beta, state alpha x beta, N = |alpha|*|beta|, absorbs a rate block a from the zero state by f(a,0) for a permutation f, and squeezes the rate part of the resulting state. For distinct blocks a, b, the squeezed rate blocks agree iff the two first-round images share one rate part r with distinct capacity parts u != v: a squeeze collision is therefore never an inner (full-state) collision, and the capacity parts are always separated. Exactly |alpha|*|beta|*(|beta|-1)*(N-2)! of the N! permutations admit the squeeze-only collision for a fixed pair of distinct blocks, so a uniform random permutation admits it with probability exactly (|beta|-1)/(N-1): unlike two-block absorb-order ambiguity, hidden squeeze collisions grow with the capacity size at fixed state size. Such a collision exists for some permutation and pair of distinct blocks iff |alpha| >= 2 and |beta| >= 2, attained by an explicit transposition. A common absorbed suffix merges the two one-block branches iff the blocks were already equal, so a hidden collision between distinct blocks never merges under any common suffix: output equality does not bind the hidden state. Finally, a set of blocks pairwise squeezing to one rate block has size at most |beta|, and this capacity bound is attained (both blocks of ZMod 2 x ZMod 2 squeeze to rate 0). The iff classification, capacity separation, census, probability, existence dichotomy with attainment, suffix non-merging and sharp capacity bound are all machine-checked.",
+  "novelty": "No squeeze-only/hidden-collision sponge result exists in the 418 open and 441 merged PR titles (base research, pulled in full 2026-12-16): squeeze collision, hidden collision and squeeze-only have 0 title hits, the 439 merged research submission slugs contain no squeeze-collision or hidden-collision slug, GitHub code search on the repository for squeeze collision, hidden collision and squeezeOnly returns 0 files (theorem names included), and the bricks index (2720 bricks, generated 2026-12-15) contains no squeeze-collision or hidden-collision brick. Closest neighbours, all distinct by object: open #1722 single-shot sponge rate-collision distinguisher advantage (distinguishing advantage against an ideal world, not the single-instance hidden-collision classification, census, non-merging or capacity bound); open #1635 multi-instance related-IV rate-collision count (several instances under related IVs, not two distinct blocks in one sponge from the zero state, and no capacity-separation or suffix statement); open #578 sponge collision dichotomy (inner capacity collision or immediate separation for colliding messages, not squeeze-output equality of distinct one-block messages); credited #634 two-block squeeze from a hidden start state (transcript law/optimal advantage, not collision classification); credited #896 three-block squeeze optimal advantage and credited #503 long-squeeze support threshold (distinguishing/support, not hidden collisions); closed #499 sponge capacity fiber budget (fiber sizes of squeeze/absorb maps, not the pair census (|beta|-1)/(N-1) or non-merging); our own open #1769 absorb-order anagram frontier (full-state equality of two absorb orders, probability 1/(N-1); here output-only equality with separated capacities, probability (|beta|-1)/(N-1), which never merges). The exact iff, census, probability, existence dichotomy, suffix non-merging and sharp |beta| bound are new on this track. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1722",
+      "relationship": "Open PR: exact single-shot sponge rate-collision distinguisher advantage. Closest rate-collision neighbour; distinguishing advantage, not the hidden-collision iff/census/non-merging/capacity bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1635",
+      "relationship": "Open PR: multi-instance related-IV sponge exact rate-collision count. Several related-IV instances, not two distinct blocks in one sponge; no capacity-separation or suffix statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/578",
+      "relationship": "Open PR: sponge collision dichotomy, inner capacity collision or immediate capacity separation. Full-state collision structure, not squeeze-output equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1769",
+      "relationship": "Open PR (same account): sponge absorb-order anagram frontier, full-state equality of two absorb orders with probability 1/(N-1). Here output-only equality with separated capacities, probability (|beta|-1)/(N-1), never merging."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+      "relationship": "Closed PR: exact sponge capacity fiber budget for squeeze/absorb fibers. Fiber sizes, not the hidden-collision pair census or non-merging."
+    },
+    {
+      "reference": "https://keccak.team/keccak.html",
+      "relationship": "Keccak reference (Bertoni et al.): defines the sponge absorb/squeeze construction. The hidden-collision iff, census, probability, dichotomy, non-merging and capacity bound are derived in this submission, not quoted."
+    }
+  ],
+  "research_direction": "Summit T2.5 Keccak sponge/differential ladder: exact squeeze-only (hidden) collision frontier and output-versus-state binding of sponge transcripts.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/keccak.html",
+        "title": "The Keccak reference",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines the sponge construction and absorb/squeeze phases. The hidden-collision iff, census, probability (|beta|-1)/(N-1), existence dichotomy, suffix non-merging and sharp capacity bound are derived in this submission.",
+        "priority_evidence": "Keccak team reference, keccak.team."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1722",
+        "title": "Summit T2.5: exact single-shot sponge rate-collision distinguisher advantage (open PR)",
+        "authors": [
+          "Open Mathematics track contributors"
+        ],
+        "relationship": "Closest open track neighbour; cited as prior art and distinguished in the novelty statement.",
+        "priority_evidence": "Open PR #1722 on MuncleUscles/pq-theory, base research."
+      }
+    ],
+    "discovery_basis": "Searched 418 open and 441 merged PR titles (base research, pulled in full 2026-12-16) for squeeze, hidden collision, rate-collision, output collision, sponge and collision terms (squeeze collision/hidden collision/squeeze-only: 0 hits; neighbours #1722/#1635/#578 open, #499 closed, #1769 own open anagram distinguished above), the 439 merged research submission slugs (squeeze-collision/hidden-collision: 0), GitHub code search for squeeze collision, hidden collision and squeezeOnly (0 files, covering theorem names), and the bricks index (2720 bricks; squeeze collision and hidden collision: 0 matches). No exact sponge squeeze-only hidden-collision frontier exists in any set. No global priority claim over classical sponge literature is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-sponge-squeeze-hidden-collision-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t25-sponge-squeeze-hidden-collision-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned Mathlib, axiom audit"
+    },
+    "contributions": "Statement design, Lean formalization and proof (iff classification by permutation injectivity, fibre counting over first and second images for the census, explicit transposition attainment, suffix non-merging by injectivity, capacity bound by injection into the capacity), and prior-art search against the track ledger were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "The frontier is exact for one absorbed block squeezed once from the zero state, with the common-suffix non-merging statement for one further absorbed block (iterating gives any common suffix) and the pairwise set bound for one-block messages. Multi-block messages, multi-block squeeze transcripts (persistence of a hidden collision over several squeezed blocks), truncated squeeze outputs and related-IV/multi-instance variants are not claimed. The permutation is uniform over all state permutations (ideal-permutation model); padding, domain separation suffixes and the concrete Keccak-f permutation are outside the statement. This is the squeeze-output rung of the T2.5 sponge ladder, not a full-state collision or preimage bound."
+}
