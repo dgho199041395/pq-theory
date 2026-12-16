@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact EthLib Keccak xorBlockByte frontier - identity iff b=0 or p>=136, digest-visible iff p<32, involutive (formal)",
+  "claim": "SpongeXorBlockByteFrontier.result is the exact frontier of the pinned EthLib Keccak sponge byte-absorb step Internal.xorBlockByte at rate RATE_256 = 136 on the Summit T2.5 ladder. XORing byte b into byte position p of a state S leaves the state unchanged iff b = 0 or p >= 136: every nonzero byte strictly inside the 136-byte rate moves the state, and every position at or past the rate boundary is dropped, which is the exact capacity-separation boundary of the absorb step. The squeezed digest lanes Internal.squeezeLanes256 are unchanged iff b = 0 or p >= 32, so the digest-visible positions are exactly the first 32 bytes; in particular for p >= 32 the 32-byte digest Internal.squeeze256 is unchanged. The byte-absorb step is involutive at every rate: absorbing the same byte at the same position twice restores the state exactly. The frontier is attained in the hidden regime: some nonzero byte at position 32 changes the state while leaving the digest lanes unchanged, so state change without digest change starts exactly at p = 32 and total absorption failure starts exactly at p = 136. Both iff classifications, the digest invariance, the involution and the hidden-regime attainment are machine-checked against the pinned EthLib definitions.",
+  "novelty": "No xorBlockByte result exists in the 362 open and 483 merged PR titles (base research, pulled in full 2026-12-16): xorBlockByte, byte-absorb and xor-block-byte have 0 title hits, the 479 merged research submission slugs contain no xor slug, GitHub code search on the repository for xorBlockByte and byte-absorb returns 0 files (theorem names included), and the bricks index (2843 bricks, generated 2026-12-16) contains no xorBlockByte or Hasher256 brick. Closest neighbours, all distinct by object: credited #1631 sponge absorb block-order frontier over pinned EthLib (commutativity/associativity of whole-block absorb order, not the single-byte absorb step, its identity boundary p >= 136, digest-visibility boundary p < 32 or involution); open #1828 pad10*1 block frontier of the pinned EthLib sponge (padding block structure, not xorBlockByte); closed #1562 streaming hasher chunking (Hasher256 absorb associativity and pending residue, not the byte-level frontier); credited #634/#503 squeeze transcript/support laws (distinguishing advantage of squeezed transcripts, not which absorbed byte positions are digest-visible); our own open #1769 absorb-order anagram frontier (generic-permutation collision census, not the pinned EthLib byte step). The exact identity iff, digest-visibility iff, involution and hidden-regime attainment for Internal.xorBlockByte are new on this track. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+      "relationship": "Credited PR: exact sponge absorb block-order frontier over pinned EthLib Keccak (commutativity iff capacity-separated translation). Whole-block order, not the single-byte xorBlockByte identity/digest-visibility frontier or involution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1828",
+      "relationship": "Open PR: exact pad10*1 block frontier of pinned EthLib Keccak sponge. Padding block structure, not the byte-absorb step frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1562",
+      "relationship": "Closed PR: pinned EthLib Keccak-256 streaming hasher chunking exactness (absorb associativity, pending residue). Hasher-level chunking, not xorBlockByte position boundaries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1769",
+      "relationship": "Open PR (same account): sponge absorb-order anagram collision frontier for a generic permutation. Collision census, not the pinned EthLib byte step."
+    },
+    {
+      "reference": "https://keccak.team/keccak.html",
+      "relationship": "Keccak reference (Bertoni et al.): defines the sponge absorb/squeeze construction and rate/capacity split. The xorBlockByte identity iff, digest-visibility iff and involution are derived in this submission, not quoted."
+    }
+  ],
+  "research_direction": "Summit T2.5 Keccak sponge ladder: exact byte-absorb frontier of pinned EthLib Internal.xorBlockByte, rate/capacity and digest-visibility boundaries.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/keccak.html",
+        "title": "The Keccak reference",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines the sponge construction, absorb/squeeze phases and rate/capacity split. The xorBlockByte frontier is derived in this submission against the pinned EthLib formalisation.",
+        "priority_evidence": "Keccak team reference, keccak.team."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+        "title": "Summit T2.5: exact sponge absorb block-order frontier (credited PR)",
+        "authors": [
+          "Open Mathematics track contributors"
+        ],
+        "relationship": "Closest credited track neighbour over pinned EthLib Keccak; cited as prior art and distinguished in the novelty statement.",
+        "priority_evidence": "Merged PR #1631 on MuncleUscles/pq-theory, base research, credited 225 points."
+      }
+    ],
+    "discovery_basis": "Searched 362 open and 483 merged PR titles (base research, pulled in full 2026-12-16) for xorBlockByte, byte-absorb, xor, hasher, streaming, pad10 and squeeze terms (xorBlockByte/byte-absorb: 0 hits; neighbours #1631 credited, #1828 open, #1562 closed, #1769 own open distinguished above), the 479 merged research submission slugs (xor: 0), GitHub code search for xorBlockByte, byte-absorb, Hasher256 and squeeze-hidden (0 files each, covering theorem names), and the bricks index (2843 bricks generated 2026-12-16; xorBlockByte and Hasher256: 0 matches). No exact EthLib xorBlockByte frontier exists in any set. No global priority claim over classical sponge literature is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-ethlib-keccak-xor-block-byte-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t25-ethlib-keccak-xor-block-byte-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned EthLib module source and Mathlib, axiom audit"
+    },
+    "contributions": "Statement design, Lean formalization and proof (lane case analysis of the pinned xorLane match, shifted-byte nonvanishing via UInt64.toNat, rate and digest boundary arithmetic, xor cancellation for the involution), and prior-art search against the track ledger were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "The frontier is exact for the pinned EthLib Internal.xorBlockByte step at RATE_256 for the identity and digest-visibility classifications, and at every rate for the involution. It is a statement about one absorbed byte into one state: multi-byte block absorption, the permutation keccakF, padding, streaming hasher chunking and distinguishing advantage of full sponge transcripts are not claimed. Digest visibility is stated for the squeezed lanes and the 32-byte squeeze256 digest of the same state, before any further permutation. This is the byte-level absorb rung of the T2.5 sponge ladder, not a collision or preimage bound."
+}
